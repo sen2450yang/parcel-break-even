@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>快递报价怎么算才划算？单价、月保底和固定费交叉试算｜换家寄</title>
+<meta name="description" content="每票便宜 6 毛，一个月可能多付 76 元。把两家的单票价、保底和固定费填进去，找出 1 到 50,000 票之间的切换点。免费、免登录、能离线用。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none';img-src data:">
+<style>:root{font:16px/1.7 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;--ink:#111e37;--blue:#1449c9;--m:#506078;--rule:#ced9e5;--bg:#f3f6fa;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body,p,h1,h2,h3,h4{margin:0}a{color:var(--blue);text-underline-offset:4px}
+button,input{font:inherit;color:inherit;background:white;border:1px solid var(--rule);border-radius:8px;min-width:0;padding:9px 12px}
+button{cursor:pointer;font-size:14px;font-weight:600;transition:transform .16s ease,border-color .16s ease}
+button:not(:disabled):hover,input:hover{border-color:#6281b7}button:not(:disabled):hover{transform:translateY(-2px)}
+button:not(:disabled):active{transform:scale(.97)}
+:focus-visible{outline:3px solid #3e7fff;outline-offset:3px}
+.top,.lead,.counter,.counter div,.logo,.demos,#runs,footer{display:flex;align-items:center;gap:10px}
+.wrap{width:min(1056px,91%);margin:auto}
+header{border-bottom:1px solid var(--rule);background:white}
+.top{padding:15px 0;gap:20px}
+.logo{font-size:21px;font-weight:720;letter-spacing:-.05em;margin-right:auto}
+.top a{font-size:14px;color:inherit;text-decoration:none}
+.lead,.counter,footer{justify-content:space-between}
+.lead{padding:44px 0 26px;align-items:flex-end;flex-wrap:wrap;gap:15px}
+.lead small{font-size:14px;color:var(--blue);font-weight:600;letter-spacing:.1em}
+h1{font-size:clamp(32px,4vw,50px);letter-spacing:-.055em;line-height:1.25;margin:6px 0 10px}
+p{color:var(--m)}h2{font-size:23px;letter-spacing:-.035em}
+.board,#detail{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.controls,#receipt{border-radius:16px;background:white;animation:arrive .37s ease-out}
+.controls{padding:27px 30px;border:1px solid var(--rule)}
+.counter{padding:24px 0;font-weight:600}
+.counter div{gap:6px}
+#num{width:93px;text-align:center;background:#f1f5ff;color:#163fad;font-size:23px;font-weight:680;border-color:#c7d9fc;padding:5px}
+.counter button{height:48px;font-size:20px;width:44px;padding:0;line-height:1}
+.group{display:grid;grid-template-columns:1fr 1.1fr 1.1fr;align-items:center;gap:14px 11px;border-top:1px solid var(--rule);padding-top:22px}
+.group b,.controls p{font-size:14px}.controls p{margin-top:19px}
+.group span{font-size:15px}.group b:not(:first-child){text-align:center;background:var(--bg);padding:5px;border-radius:6px}
+input{width:100%;font-variant-numeric:tabular-nums}.group input{text-align:right;font-size:18px;font-weight:600}
+.a{color:var(--blue)}.b{color:#006247}
+#err:empty{display:none}#err{color:#a84312}
+#sheet{color:white;background:#123fae;padding:25px 31px 23px;border-radius:16px 16px 0 0}
+#count{font-size:14px;letter-spacing:.04em;color:#dae6ff}
+#out{font-size:clamp(24px,3.3vw,40px);letter-spacing:-.04em;line-height:1.25;margin:8px 0;overflow-wrap:anywhere}
+#sheet p{font-size:14px;color:#e5edff}
+#fees{display:grid;grid-template-columns:1fr 1fr;padding-top:17px;border-top:1px dashed #8faefc;gap:14px;margin-top:18px}
+#fees strong{display:block;font-size:24px;margin-bottom:4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#fees h4{font-weight:500;font-size:14px;color:#ddeaff}
+.bands{padding:17px 26px 23px;border:1px solid var(--rule);border-radius:0 0 16px 16px;border-top:0}
+.bands h3{font-size:17px}.bands p{font-size:14px}
+#runs{flex-wrap:wrap;gap:7px;margin-top:10px}
+#runs button{padding:7px 10px;font-size:13px;font-weight:550}
+#runs .on{border-color:var(--blue);color:var(--blue);background:#e9f1ff}
+#edge{height:10px;background:radial-gradient(circle at 50% 0,#123fae 5px,transparent 5.5px) 0 0/16px 10px repeat-x}
+#detail{padding:46px 0 40px;gap:7%}
+#detail p{margin:10px 0 15px;font-size:15px;line-height:1.9}
+#detail a{font-weight:600}
+footer{border-top:1px solid var(--rule);color:var(--m);font-size:13px;padding:20px 0 36px;flex-wrap:wrap}
+@keyframes arrive{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:940px){.board{gap:16px}.controls,#sheet{padding:22px 20px}.group{gap:10px 8px}.group input{padding:9px;font-size:16px}#num{width:76px}}
+@media(max-width:790px){.board,#detail{grid-template-columns:1fr;gap:18px}.lead{padding:26px 0 19px}.top{gap:13px}.controls{padding:18px}.group b:first-child{font-size:12px}.group span{font-size:14px}.counter{padding:12px 0 16px}.counter button{height:40px;width:34px}.counter label{font-size:14px}#num{font-size:20px;padding:2px}.group{padding-top:12px}.group input{padding:7px}.controls p{margin-top:12px}.lead p{font-size:14px}#detail{padding:28px 0 21px}.bands{padding:16px}.top a{display:none}#fees strong{font-size:20px}.wrap{width:min(92%,580px)}h1{font-size:clamp(26px,6vw,34px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+</style></head>
+<body><header><div class="wrap top"><div class="logo"><svg width="31" height="31" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="#174dd8"/><path fill="none" stroke="white" stroke-width="2.4" d="M7 13h20m-6-6 6 6-6 6M29 23H9m6-6-6 6 6 6"/></svg>换家寄</div><a href="#detail">看公式</a><button id="offline">保存离线版 ↓</button></div></header>
+<main class="wrap">
+<div class="lead"><div><small>免费试算　/　快递月结</small><h1>单价低，就一定省钱吗？</h1>
+<p>同样的包裹，试着把每月 120 票调到 139 票，看看该选谁。</p></div>
+<div class="demos"><button id="demo1">常见保底</button><button id="demo2">两次反转</button></div></div>
+<div class="board">
+<section class="controls"><h2>填两份报价</h2><div class="counter"><label for="num">每月发货量</label><div><button id="less" aria-label="减少一票">−</button><input id="num" value="120" inputmode="numeric" maxlength="5" autocomplete="off"><button id="more" aria-label="增加一票">＋</button></div></div>
+<div class="group"><b>合同条款（元）</b><b class="a">A 快递</b><b class="b">B 快递</b>
+<span>每票单价</span><input aria-label="A 快递每票单价" value="4.20"><input aria-label="B 快递每票单价" value="3.60">
+<span>月保底</span><input aria-label="A 快递月保底" value="0"><input aria-label="B 快递月保底" value="600">
+<span>月固定费</span><input aria-label="A 快递月固定费" value="20"><input aria-label="B 快递月固定费" value="0">
+</div>
+<p id="err" role="alert"></p><p>用两位小数以内的金额。没有保底或固定费时填 0。输入后即时计算。</p></section>
+<section id="receipt" aria-live="polite" aria-atomic="true">
+<div id="sheet"><div id="count"></div><h2 id="out"></h2><p id="hint"></p><div id="fees"></div></div>
+<div id="edge"></div><div class="bands"><h3>发多少票时，谁更便宜？</h3><p>点一个区间，试算它的第一票。</p><div id="runs"></div></div></section>
+</div>
+<section id="detail"><div><h2>保底和固定费怎么算</h2><p>先把件数乘单价，没到月保底就补足，最后加月固定费。假设同一月所有包裹的单价相同。按「常见保底」的例子，A 发 120 票是 504 加 20 元，B 的 432 元运费要补到 600 元，A 低 76 元。</p><p>每票按分计算，逐一比较 1 到 50,000 票。若两家都有额外条款，可能出现多个交叉点。此处只按填入的规则测算，不提供实时运价。</p></div>
+<div class="plus"><h2>整月的箱子大小不一样？</h2><p>独立的《换家寄》桌面离线版按实际发货单重算两份分区报价，处理首续重、体积重和保底。先找重号、缺价和缺尺寸，再导出逐票 Excel 结果。</p><a href="https://zhuankuai.com/o/ledgerlenslab" target="_blank" rel="noreferrer" id="shop">查看工作室的离线工具 ↗</a></div></section>
+</main>
+<footer class="wrap"><span>LedgerLensLab　·　仅在本页计算，无需登录</span><a href="https://github.com/sen2450yang/parcel-break-even" target="_blank" rel="noreferrer">代码与离线用法 ↗</a></footer>
+<script>/* Flat-price per parcel only. No customer data or remote requests. */
+const Quotes=(()=>{
+'use strict'
+const cap=50000
+function cents(input){
+ let s=String(input).trim().normalize('NFKC')
+ if(s.startsWith('.'))s='0'+s
+ if(!/^\d{1,7}(?:\.\d{1,2})?$/.test(s))throw Error('金额需填非负数字，最多两位小数，免收填 0。')
+ const [a,b='']=s.split('.')
+ const n=Number(a)*100+Number(b.padEnd(2,'0'))
+ if(n>100000000)throw Error('单个金额最多 100 万元。')
+ return n
+}
+function total(plan,n){return Math.max(n*plan.unit,plan.min)+plan.fixed}
+function calc(values){
+ const raw=String(values[0]).trim().normalize('NFKC')
+ if(!/^\d{1,5}$/.test(raw)||Number(raw)<1||Number(raw)>cap)throw Error('请填写 1 至 50,000 之间的整月件数。')
+ const n=Number(raw)
+ if(values.length!==7)throw Error('需要两套完整的报价。')
+ const p=[1,4].map((k,i)=>{
+  const [unit,min,fixed]=values.slice(k,k+3).map(cents)
+  const tag=i?'B':'A'
+  const parts=n*unit,top=Math.max(min-parts,0)
+  return {tag,unit,min,fixed,parts,top,sum:parts+top+fixed}
+ })
+ const ranges=[]
+ for(let j=1;j<=cap;j++){
+   const sign=Math.sign(total(p[0],j)-total(p[1],j))
+   const last=ranges[ranges.length-1]
+   if(!last||last.sign!==sign)ranges.push({lo:j,hi:j,sign})
+   else last.hi=j
+ }
+ return {n,p,ranges,gap:p[0].sum-p[1].sum}
+}
+return {calc}
+})()
+if(typeof module==='object')module.exports=Quotes
+
+;
+'use strict'
+const $=id=>document.getElementById(id)
+const els=[$('num'),...document.querySelectorAll('.group input')]
+const price=n=>'¥'+(Math.abs(n)/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
+const group=(s)=>s>0?'B':s<0?'A':'持平'
+const num=n=>n.toLocaleString('zh-CN')
+function render(){
+ let data
+ try{data=Quotes.calc(els.map(x=>x.value))}catch(e){
+  $('err').textContent=e.message;$('receipt').hidden=true;return
+ }
+ $('receipt').hidden=false;$('err').textContent=''
+ const {n,p,ranges,gap}=data
+ $('count').textContent='月结试算　/　'+num(n)+' 票'
+ $('out').textContent=gap?group(gap)+' 每月低 '+price(gap):'本月两家持平'
+ const cnt=p.filter(x=>x.top)
+ $('hint').textContent=cnt.length?cnt.map(x=>x.tag+' 需补足 '+price(x.top)).join('，')+' 才到月保底。':'两家都不需要另补保底差额。'
+ $('fees').replaceChildren()
+ for(const x of p){
+   const t=document.createElement('section')
+   for(const [key,text] of [['h4',x.tag+' 快递'],['strong',price(x.sum)],['p','按票 '+price(x.parts)],['p','补差 '+price(x.top)],['p','固定费 '+price(x.fixed)]]){
+    const v=document.createElement(key);v.textContent=text;t.append(v)
+   }
+   $('fees').append(t)
+ }
+ $('runs').replaceChildren(...ranges.map(({lo,hi,sign})=>{
+  const go=document.createElement('button')
+  const selected=n>=lo&&n<=hi
+  go.className=selected?'on':''
+  go.setAttribute('aria-current',selected?'true':'false')
+  const text=lo===hi?num(lo):num(lo)+' – '+num(hi)
+  go.textContent=text+' 票 · '+group(sign)+(sign?' 低':'')
+  go.onclick=()=>{els[0].value=lo;render();$('num').focus()}
+  return go
+ }))
+ $('less').disabled=n<=1;$('more').disabled=n>=50000
+}
+els.forEach((x,i)=>{
+ x.autocomplete='off'
+ if(i){x.inputMode='decimal';x.maxLength=12}
+ x.oninput=render
+})
+function set(values){els.forEach((e,i)=>e.value=values[i]);render()}
+$('demo1').onclick=()=>set([120,'4.20',0,20,'3.60',600,0])
+$('demo2').onclick=()=>set([71,2,0,100,3,200,0])
+function nudge(k){
+ const n=Number($('num').value.normalize('NFKC'))
+ $('num').value=String(Math.min(50000,Math.max(1,Number.isInteger(n)?n+k:1)));render()
+}
+$('less').onclick=()=>nudge(-1)
+$('more').onclick=()=>nudge(1)
+// Build the file from a fresh copy captured before rendering. User quotations never enter it.
+const original='<!doctype html>\n'+document.documentElement.outerHTML
+$('offline').onclick=()=>{
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([original],{type:'text/html;charset=utf-8'}))
+ a.download='换家寄-单价保底免费试算.html';a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+render()
+</script></body></html>
