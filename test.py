@@ -22,4 +22,16 @@ for (n,*fees),result in zip(cases,got):
     assert [{'first':r['lo'],'last':r['hi'],'lower':{-1:'A',1:'B',0:'tie'}[r['sign']]} for r in result['ranges']]==expected['ranges']
 assert [r['lo'] for r in got[0]['ranges']]==[1,139]
 assert [r['lo'] for r in got[1]['ranges']]==[1,50,51,100,101]
-print(len(cases),'quote pairs checked over 50000 volumes each')
+from html.parser import HTMLParser
+class Fields(HTMLParser):
+    def handle_starttag(self,tag,attrs):
+        if tag=='input':
+            a=dict(attrs)
+            assert a['id'] not in values
+            values[a['id']]=a['value']
+values={}
+Fields().feed((base/'index.html').read_text(encoding='utf8'))
+import re
+key_line=re.search(r'const els=(\[[^\n]*?\])\.map', (base/'use.js').read_text(encoding='utf8')).group(1)
+assert [values[k] for k in json.loads(key_line.replace("'",'"'))]==['120','4.20','0','20','3.60','600','0']
+print(len(cases),'quote pairs checked over 50000 volumes each, initial input order OK')

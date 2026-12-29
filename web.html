@@ -13,9 +13,9 @@
 <div class="board">
 <section class="controls"><h2>填两份报价</h2><div class="counter"><label for="num">每月发货量</label><div><button id="less" aria-label="减少一票">−</button><input id="num" value="120" inputmode="numeric" maxlength="5" autocomplete="off"><button id="more" aria-label="增加一票">＋</button></div></div>
 <div class="group"><b>合同条款（元）</b><b class="a">A 快递</b><b class="b">B 快递</b>
-<span>每票单价</span><input aria-label="A 快递每票单价" value="4.20"><input aria-label="B 快递每票单价" value="3.60">
-<span>月保底</span><input aria-label="A 快递月保底" value="0"><input aria-label="B 快递月保底" value="600">
-<span>月固定费</span><input aria-label="A 快递月固定费" value="20"><input aria-label="B 快递月固定费" value="0">
+<span>每票单价</span><input id="unitA" aria-label="A 快递每票单价" value="4.20"><input id="unitB" aria-label="B 快递每票单价" value="3.60">
+<span>月保底</span><input id="minA" aria-label="A 快递月保底" value="0"><input id="minB" aria-label="B 快递月保底" value="600">
+<span>月固定费</span><input id="fixedA" aria-label="A 快递月固定费" value="20"><input id="fixedB" aria-label="B 快递月固定费" value="0">
 </div>
 <p id="err" role="alert"></p><p>用两位小数以内的金额。没有保底或固定费时填 0。输入后即时计算。</p></section>
 <section id="receipt" aria-live="polite" aria-atomic="true">

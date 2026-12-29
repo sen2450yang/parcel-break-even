@@ -1,6 +1,6 @@
 'use strict'
 const $=id=>document.getElementById(id)
-const els=[$('num'),...document.querySelectorAll('.group input')]
+const els=['num','unitA','minA','fixedA','unitB','minB','fixedB'].map($)
 const price=n=>'¥'+(Math.abs(n)/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
 const group=(s)=>s>0?'B':s<0?'A':'持平'
 const num=n=>n.toLocaleString('zh-CN')
