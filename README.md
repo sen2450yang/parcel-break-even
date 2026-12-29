@@ -28,7 +28,7 @@ python -B -X utf8 skills/parcel-break-even/scripts/compare.py 120 4.2 0 20 3.6 6
 
 ## 多地区和多种箱规
 
-同一工作室的[桌面离线工具](https://zhuankuai.com/o/ledgerlenslab)按发货记录处理分区价、首续重、体积重和月保底，适合每月重算、导出 Excel、按原行找差异。收费工具独立交付，此处的计算器可以单独免费使用。
+同一工作室的[桌面离线工具](https://zhuankuai.com/o/bread/uJdtFDPH0)按发货记录处理分区价、首续重、体积重和月保底，适合每月重算、导出 Excel、按原行找差异。收费工具独立交付，此处的计算器可以单独免费使用。
 
 **English** · Compare two flat-rate parcel plans, including spending floors and fixed recurring fees. See every volume interval where the preferred quote changes, including ties. No data upload.
 
